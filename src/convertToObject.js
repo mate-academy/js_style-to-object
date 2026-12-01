@@ -12,7 +12,9 @@ function convertToObject(sourceString) {
   stringObject.forEach((o) => {
     const key = o.split(':').map((part) => part.trim());
 
-    stylesObject[key[0]] = key[1];
+    if (key[0] && key[1]) {
+      stylesObject[key[0]] = key[1];
+    }
   });
 
   return stylesObject;

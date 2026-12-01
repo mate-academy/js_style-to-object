@@ -8,19 +8,19 @@
  */
 
 function convertToObject(sourceString) {
-  const result = {};
+  const styleList = {};
   const parseString = sourceString
     .split(';')
     .filter((item) => item.trim() !== '');
 
-  parseString.map((i) => {
+  parseString.forEach((i) => {
     const key = i.split(':')[0].trim();
     const value = i.split(':')[1].trim();
 
-    result[key] = value;
+    styleList[key] = value;
   });
 
-  return result;
+  return styleList;
 }
 
 module.exports = convertToObject;

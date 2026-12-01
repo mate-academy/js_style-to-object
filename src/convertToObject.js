@@ -10,7 +10,6 @@
 function convertToObject(sourceString) {
   const result = {};
   const parseString = sourceString
-    .trim()
     .split(';')
     .filter((item) => item.trim() !== '');
 

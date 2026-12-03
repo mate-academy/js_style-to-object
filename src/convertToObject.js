@@ -7,17 +7,14 @@
  */
 
 function convertToObject(sourceString) {
-  const solution = {};
-
-  sourceString.split(';').forEach((style) => {
-    const [k, v] = style.split(':');
-
-    if (k && v) {
-      solution[k.trim()] = v.trim();
-    }
-  });
-
-  return solution;
+  return sourceString
+    .split(';')
+    .map((declaration) => declaration.split(':').map((part) => part.trim()))
+    .filter(([property, value]) => property && value)
+    .reduce(
+      (styles, [property, value]) => ({ ...styles, [property]: value }),
+      {},
+    );
 }
 
 module.exports = convertToObject;

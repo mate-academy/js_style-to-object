@@ -6,19 +6,19 @@
  * @return {object}
  */
 function convertToObject(sourceString) {
-  return sourceString
+  const declarations = sourceString
     .split(';')
     .map((declaration) => declaration.trim())
     .filter((declaration) => declaration.includes(':'))
-    .reduce((styles, declaration) => {
+    .map((declaration) => {
       const separatorIndex = declaration.indexOf(':');
       const property = declaration.slice(0, separatorIndex).trim();
       const value = declaration.slice(separatorIndex + 1).trim();
 
-      styles[property] = value;
+      return [property, value];
+    });
 
-      return styles;
-    }, {});
+  return Object.fromEntries(declarations);
 }
 
 module.exports = convertToObject;

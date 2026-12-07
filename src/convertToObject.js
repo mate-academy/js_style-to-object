@@ -14,9 +14,10 @@ function convertToObject(sourceString) {
       const key = string.slice(0, string.indexOf(':')).trim();
       const value = string.slice(string.indexOf(':') + 1).trim();
 
-      acc[key] = value;
-
-      return acc;
+      return {
+        ...acc,
+        [key]: value,
+      };
     }, {});
 }
 

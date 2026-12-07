@@ -9,7 +9,15 @@ function convertToObject(sourceString) {
   return sourceString
     .split(';')
     .map((string) => string.trim())
-    .filter((string) => string.length > 0);
+    .filter((string) => string.length > 0)
+    .reduce((acc, string) => {
+      const key = string.slice(0, string.indexOf(':')).trim();
+      const value = string.slice(string.indexOf(':') + 1).trim();
+
+      acc[key] = value;
+
+      return acc;
+    }, {});
 }
 
 module.exports = convertToObject;

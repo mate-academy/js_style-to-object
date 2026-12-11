@@ -9,12 +9,13 @@ function convertToObject(sourceString) {
   return sourceString
     .split(';')
     .filter((style) => style.trim())
-    .reduce((result, style) => {
+    .reduce((stylesObject, style) => {
       const [key, value] = style.split(':');
 
-      result[key.trim()] = value.trim();
-
-      return result;
+      return {
+        ...stylesObject,
+        [key.trim()]: value.trim(),
+      };
     }, {});
 }
 

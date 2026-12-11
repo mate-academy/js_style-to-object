@@ -6,7 +6,17 @@
  * @return {object}
  */
 function convertToObject(sourceString) {
-  // write your code here
+  return sourceString
+    .split(';')
+    .filter((style) => style.trim())
+    .reduce((stylesObject, style) => {
+      const [key, value] = style.split(':');
+
+      return {
+        ...stylesObject,
+        [key.trim()]: value.trim(),
+      };
+    }, {});
 }
 
 module.exports = convertToObject;

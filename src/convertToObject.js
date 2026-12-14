@@ -7,24 +7,20 @@
  */
 function convertToObject(sourceString) {
   // write your code here
-  return sourceString
+  const entries = sourceString
     .split(';')
-    .reduce((styles, declaration) => {
+    .filter((declaration) => declaration.includes(':'))
+    .map((declaration) => {
       const colonIndex = declaration.indexOf(':');
 
-      if (colonIndex === -1) {
-        return styles;
-      }
+      return [
+        declaration.slice(0, colonIndex).trim(),
+        declaration.slice(colonIndex + 1).trim(),
+      ];
+    })
+    .filter(([property, value]) => property && value);
 
-      const property = declaration.slice(0, colonIndex).trim();
-      const value = declaration.slice(colonIndex + 1).trim();
-
-      if (property && value) {
-        styles[property] = value;
-      }
-
-      return styles;
-    }, {});
+  return Object.fromEntries(entries);
 }
 
 module.exports = convertToObject;

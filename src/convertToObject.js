@@ -6,7 +6,18 @@
  * @return {object}
  */
 function convertToObject(sourceString) {
-  // write your code here
+  return sourceString
+    .split(';')
+    .filter((e) => e.trim())
+    .reduce((acc, rule) => {
+      const colonIndex = rule.indexOf(':');
+      const key = rule.slice(0, colonIndex).trim();
+      const value = rule.slice(colonIndex + 1).trim();
+
+      acc[key] = value;
+
+      return acc;
+    }, {});
 }
 
 module.exports = convertToObject;

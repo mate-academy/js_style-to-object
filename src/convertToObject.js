@@ -7,14 +7,14 @@
  */
 
 function convertToObject(sourceString) {
-  let array = sourceString.split(';');
-  let arrayWithoutTabs = array.map((item) => item.trim());
-  let arrayWithoutEmptpy = arrayWithoutTabs.filter((item) => item !== '');
-  let resultArray = arrayWithoutEmptpy.map((item) => item.split(':'));
-  let finalArray = resultArray.map((item) => item.map((value) => value.trim()));
-  let objResult = Object.fromEntries(finalArray);
-
-  return objResult;
+  return Object.fromEntries(
+    sourceString
+      .split(';')
+      .map((pair) => pair.trim())
+      .filter((pair) => pair !== '')
+      .map((pair) => pair.split(':'))
+      .map((pair) => pair.map((value) => value.trim()))
+  );
 }
 
 module.exports = convertToObject;

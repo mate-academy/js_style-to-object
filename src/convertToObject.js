@@ -16,9 +16,7 @@ function convertToObject(sourceString) {
     const cleanProperty = property.trim();
     const cleanValue = value.trim();
 
-    styles[cleanProperty] = cleanValue;
-
-    return styles;
+    return { ...styles, [cleanProperty]: cleanValue };
   }, {});
 
   return cssStyles;

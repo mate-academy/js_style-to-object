@@ -6,15 +6,17 @@
  * @return {object}
  */
 function convertToObject(sourceString) {
-  return sourceString
+  const styles = {};
+
+  sourceString
     .split(';')
     .map((declaration) => declaration.trim())
     .filter(Boolean)
-    .reduce((styles, declaration) => {
+    .forEach((declaration) => {
       const colonIndex = declaration.indexOf(':');
 
       if (colonIndex === -1) {
-        return styles;
+        return;
       }
 
       const property = declaration.slice(0, colonIndex).trim();
@@ -23,9 +25,9 @@ function convertToObject(sourceString) {
       if (property) {
         styles[property] = value;
       }
+    });
 
-      return styles;
-    }, {});
+  return styles;
 }
 
 module.exports = convertToObject;

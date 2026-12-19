@@ -15,9 +15,10 @@ function convertToObject(sourceString) {
       const key = line.slice(0, colonIndex).trim();
       const value = line.slice(colonIndex + 1).trim();
 
-      acc[key] = value;
-
-      return acc;
+      return {
+        ...acc,
+        [key]: value,
+      };
     }, {});
 }
 

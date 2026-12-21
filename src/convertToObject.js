@@ -6,17 +6,16 @@
  * @return {object}
  */
 function convertToObject(sourceString) {
-  const sourceArray = sourceString.split(';');
+  const parsedEntry = sourceString
+    .split(';')
+    .filter((style) => style.trim().length > 0)
+    .map((style) => {
+      const [key, value] = style.split(':');
 
-  const parsedEntry = sourceArray.map((style) => {
-    const [key, value] = style.split(':');
+      return [key?.trim(), value?.trim()];
+    });
 
-    return [key?.trim(), value?.trim()];
-  });
-
-  const parsedData = Object.fromEntries(parsedEntry);
-
-  return parsedData;
+  return Object.fromEntries(parsedEntry);
 }
 
 module.exports = convertToObject;

@@ -22,11 +22,14 @@ function convertToObject(sourceString) {
       const property = declaration.slice(0, colonIndex).trim();
       const value = declaration.slice(colonIndex + 1).trim();
 
-      if (property) {
-        styles[property] = value;
+      if (!property) {
+        return styles;
       }
 
-      return styles;
+      return {
+        ...styles,
+        [property]: value,
+      };
     }, {});
 }
 

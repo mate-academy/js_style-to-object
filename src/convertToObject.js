@@ -6,7 +6,19 @@
  * @return {object}
  */
 function convertToObject(sourceString) {
-  // write your code here
+  const declarations = sourceString.split(';');
+
+  return declarations.reduce((styles, declaration) => {
+    if (declaration.trim() === '') {
+      return styles;
+    }
+
+    const propertyAndValue = declaration.split(':');
+
+    styles[propertyAndValue[0].trim()] = propertyAndValue[1].trim();
+
+    return styles;
+  }, {});
 }
 
 module.exports = convertToObject;

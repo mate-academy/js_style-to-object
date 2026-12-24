@@ -15,9 +15,10 @@ function convertToObject(sourceString) {
 
     const propertyAndValue = declaration.split(':');
 
-    styles[propertyAndValue[0].trim()] = propertyAndValue[1].trim();
-
-    return styles;
+    return {
+      ...styles,
+      [propertyAndValue[0].trim()]: propertyAndValue[1].trim(),
+    };
   }, {});
 }
 

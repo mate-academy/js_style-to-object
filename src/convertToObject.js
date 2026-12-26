@@ -1,3 +1,10 @@
+'use strict';
+
+/**
+ * @param {string} sourceString
+ *
+ * @return {object}
+ */
 function convertToObject(sourceString) {
   return sourceString
     .split(';')
@@ -5,9 +12,10 @@ function convertToObject(sourceString) {
     .filter(declaration => declaration.length > 0)
     .map(declaration => declaration.split(':'))
     .reduce((styles, [property, value]) => {
-      styles[property.trim()] = value.trim();
-
-      return styles;
+      return {
+        ...styles,
+        [property.trim()]: value.trim(),
+      };
     }, {});
 }
 

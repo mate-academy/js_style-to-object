@@ -7,17 +7,17 @@
  */
 function convertToObject(sourceString) {
   const styles = sourceString.split(';');
-  const result = {};
+  const stylesObject = {};
 
-  for (const style of styles) {
+  styles.forEach((style) => {
     const [key, value] = style.split(':');
 
     if (key && value) {
-      result[key.trim()] = value.trim();
+      stylesObject[key.trim()] = value.trim();
     }
-  }
+  });
 
-  return result;
+  return stylesObject;
 }
 
 module.exports = convertToObject;

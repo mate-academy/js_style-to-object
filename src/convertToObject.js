@@ -10,7 +10,7 @@ function convertToObject(sourceString) {
     return a.split(':');
   });
 
-  const result = cssProperties.reduce((acummulator, currentValue) => {
+  return cssProperties.reduce((acummulator, currentValue) => {
     if (!currentValue[0] || !currentValue[1]) {
       return acummulator;
     }
@@ -20,8 +20,6 @@ function convertToObject(sourceString) {
 
     return acummulator;
   }, {});
-
-  return result;
 }
 
 module.exports = convertToObject;

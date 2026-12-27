@@ -6,7 +6,22 @@
  * @return {object}
  */
 function convertToObject(sourceString) {
-  // write your code here
+  const cssProperties = sourceString.split(';').map((a) => {
+    return a.split(':');
+  });
+
+  const result = cssProperties.reduce((acummulator, currentValue) => {
+    if (!currentValue[0] || !currentValue[1]) {
+      return acummulator;
+    }
+
+    acummulator[currentValue[0].replaceAll('\n', '').trim()] =
+      currentValue[1].trim();
+
+    return acummulator;
+  }, {});
+
+  return result;
 }
 
 module.exports = convertToObject;

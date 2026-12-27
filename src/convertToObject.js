@@ -6,7 +6,7 @@
  * @returns {Object}
  */
 function convertToObject(stylesString) {
-  const result = {};
+  const stylesObject = {};
 
   stylesString.split(';').forEach((declaration) => {
     const colonIndex = declaration.indexOf(':');
@@ -19,11 +19,11 @@ function convertToObject(stylesString) {
     const value = declaration.slice(colonIndex + 1).trim();
 
     if (property && value) {
-      result[property] = value;
+      stylesObject[property] = value;
     }
   });
 
-  return result;
+  return stylesObject;
 }
 
 module.exports = convertToObject;

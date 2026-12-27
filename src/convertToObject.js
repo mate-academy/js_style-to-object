@@ -1,12 +1,28 @@
 'use strict';
 
 /**
- * @param {string} sourceString
+ * @param {string} stylesString
  *
- * @return {object}
+ * @returns {Object}
  */
-function convertToObject(sourceString) {
-  // write your code here
+function convertToObject(stylesString) {
+  const styles = stylesString.split(';');
+
+  return styles.reduce((result, style) => {
+    const [property, value] = style.split(':');
+
+    if (!property || !value) {
+      return result;
+    }
+
+    const camelProperty = property
+      .trim()
+      .replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+
+    result[camelProperty] = value.trim();
+
+    return result;
+  }, {});
 }
 
 module.exports = convertToObject;

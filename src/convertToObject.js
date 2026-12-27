@@ -6,23 +6,24 @@
  * @returns {Object}
  */
 function convertToObject(stylesString) {
-  const styles = stylesString.split(';');
+  const result = {};
 
-  return styles.reduce((result, style) => {
-    const [property, value] = style.split(':');
+  stylesString.split(';').forEach((declaration) => {
+    const colonIndex = declaration.indexOf(':');
 
-    if (!property || !value) {
-      return result;
+    if (colonIndex === -1) {
+      return;
     }
 
-    const camelProperty = property
-      .trim()
-      .replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+    const property = declaration.slice(0, colonIndex).trim();
+    const value = declaration.slice(colonIndex + 1).trim();
 
-    result[camelProperty] = value.trim();
+    if (property && value) {
+      result[property] = value;
+    }
+  });
 
-    return result;
-  }, {});
+  return result;
 }
 
 module.exports = convertToObject;

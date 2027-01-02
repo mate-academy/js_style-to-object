@@ -8,18 +8,20 @@
 function convertToObject(sourceString) {
   const declarations = sourceString.split(';');
 
-  return declarations.reduce((result, declaration) => {
+  return declarations.reduce((styleDeclarations, declaration) => {
     if (declaration.trim() === '') {
-      return result;
+      return styleDeclarations;
     }
 
     const parts = declaration.split(':');
+    const key = parts[0].trim();
+    const value = parts[1].trim();
 
-    result[parts[0].trim()] = parts[1].trim();
-
-    return result;
+    return {
+      ...styleDeclarations,
+      [key]: value,
+    };
   }, {});
 }
 
-module.exports = convertToObject;
 module.exports = convertToObject;
